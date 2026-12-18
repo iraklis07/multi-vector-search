@@ -69,11 +69,11 @@ time-out the same job can be submitted again. The time limit is a generous guess
 
 ```bash
 mkdir -p ~/scratch/mvs-runs/arguana
-sbatch --job-name=phase0 --gpus-per-node=h100:1 --cpus-per-task=16 --mem=64G --time=4:00:00 \
+sbatch --job-name=phase0 --gpus=h100:1 --cpus-per-task=16 --mem=64G --time=4:00:00 \
   --output=$HOME/scratch/mvs-runs/arguana/phase0_%j.out <<'EOF'
 #!/bin/bash
 module load StdEnv/2023 gcc/12.3 cuda/12.6 python/3.11 faiss/1.12.0   # before set -u: Lmod is not -u clean
-source ~/envs/mvs/bin/activate
+source ~/envs/mvr-encode/bin/activate
 set -euo pipefail
 cd ~/multi-vector-search
 E=~/scratch/mvs-emb/arguana; W=~/scratch/mvs-runs/arguana
